@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voyager – The Tourist Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2d6cdf;
+      --accent: #f7b731;
+      --bg: #f4f8fb;
+      --white: #fff;
+      --gray: #6c757d;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+    body {
+      background: var(--bg);
+      min-height: 100vh;
+    }
+    .hidden { display: none; }
+    header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 2rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+    nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .container {
+      max-width: 1100px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+    /* Login Form */
+    .login-wrapper {
+      background: var(--white);
+      max-width: 400px;
+      margin: 5vh auto;
+      padding: 2rem 2rem 1.5rem 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(45,108,223,0.07);
+    }
+    .login-wrapper h2 {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .form-group {
+      margin-bottom: 1.2rem;
+    }
+    .form-group label {
+      display: block;
+      margin-bottom: 0.4rem;
+      color: var(--gray);
+      font-size: 1rem;
+    }
+    .form-group input {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      outline: none;
+      font-size: 1rem;
+      background: #f9fbfd;
+      transition: border 0.2s;
+    }
+    .form-group input:focus {
+      border: 1.5px solid var(--primary);
+    }
+    .btn {
+      width: 100%;
+      padding: 0.8rem;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      border-radius: 6px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 0.5rem;
+    }
+    .btn:hover {
+      background: #1a4eb3;
+    }
+    /* Destinations Grid */
+    .destinations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    .card {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(45,108,223,0.06);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+      display: flex;
+      flex-direction: column;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 6px 24px rgba(45,108,223,0.12);
+    }
+    .card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .card-content {
+      padding: 1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    /* Destination Details */
+    .destination-details {
+      background: var(--white);
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(45,108,223,0.07);
+      padding: 2rem;
+      margin-top: 2rem;
+    }
+    .destination-details img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+    }
+    .destination-details h2 {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .hotel-list {
+      margin: 1.5rem 0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .hotel-card {
+      background: #f7faff;
+      border-radius: 8px;
+      padding: 1rem;
+      box-shadow: 0 1px 6px rgba(45,108,223,0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .hotel-name {
+      font-weight: 600;
+      color: #222;
+    }
+    .hotel-bed {
+      font-size: 0.98rem;
+      color: var(--primary);
+    }
+    .hotel-rating {
+      color: var(--accent);
+      font-size: 1.1rem;
+      margin-top: 0.2rem;
+    }
+    .avg-rating {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-weight: 500;
+    }
+    /* Booking Form */
+    .booking-form {
+      margin-top: 1.5rem;
+      background: #f1f6fb;
+      padding: 1.2rem;
+      border-radius: 8px;
+      max-width: 400px;
+    }
+    .booking-form .form-group {
+      margin-bottom: 1rem;
+    }
+    .booking-form .btn {
+      margin-top: 0.5rem;
+    }
+    /* Profile Page */
+    .profile-box {
+      background: var(--white);
+      max-width: 400px;
+      margin: 2rem auto;
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 4px 24px rgba(45,108,223,0.07);
+    }
+    .profile-box h2 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .profile-info {
+      margin-bottom: 1.2rem;
+      color: #444;
+    }
+    .edit-btn {
+      background: var(--accent);
+      color: #222;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 500;
+      transition: background 0.2s;
+    }
+    .edit-btn:hover {
+      background: #f2a500;
+    }
+    /* Contact Us */
+    .contact-section {
+      background: var(--white);
+      padding: 2rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(45,108,223,0.07);
+      max-width: 400px;
+      margin: 2rem auto;
+      margin-bottom: 2rem;
+    }
+    .contact-section h2 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+      font-weight: 600;
+    }
+    .contact-detail {
+      color: #333;
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+    }
+    /* Responsive */
+    @media (max-width: 800px) {
+      .destinations-grid {
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      }
+      .hotel-list {
+        grid-template-columns: 1fr;
+      }
+      header {
+        flex-direction: column;
+        gap: 0.8rem;
+      }
+    }
+    @media (max-width: 500px) {
+      .login-wrapper, .profile-box, .contact-section, .destination-details {
+        padding: 1rem;
+      }
+      .destination-details img {
+        max-height: 180px;
+      }
+    }
+    /* Utility */
+    .star {
+      color: var(--accent);
+      margin-right: 2px;
+      font-size: 1.1em;
+    }
+    .success-message {
+      color: #27ae60;
+      margin-top: 1rem;
+      font-weight: 500;
+      text-align: center;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 500;
+      cursor: pointer;
+      margin-left: 1rem;
+      transition: color 0.2s;
+    }
+    .nav-btn:hover {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Page -->
+  <div id="loginPage" class="login-wrapper">
+    <h2>Voyager – The Tourist Guide</h2>
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginName">Name</label>
+        <input type="text" id="loginName" required>
+      </div>
+      <div class="form-group">
+        <label for="loginPhone">Phone Number</label>
+        <input type="tel" id="loginPhone" pattern="[0-9]{10}" maxlength="10" required>
+      </div>
+      <div class="form-group">
+        <label for="loginEmail">Email ID</label>
+        <input type="email" id="loginEmail" required>
+      </div>
+      <button type="submit" class="btn">Login</button>
+    </form>
+  </div>
+
+  <!-- Main Page -->
+  <div id="mainPage" class="hidden">
+    <header>
+      <span class="logo">Voyager – The Tourist Guide</span>
+      <nav>
+        <a href="#" onclick="showMainPage()">Home</a>
+        <a href="#" onclick="showProfilePage()">Profile</a>
+        <a href="#" onclick="showContactPage()">Contact Us</a>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+      </nav>
+    </header>
+    <div class="container">
+      <h2 style="color:var(--primary);margin-bottom:1.5rem;">Explore Top Destinations in India</h2>
+      <div class="destinations-grid" id="destinationsGrid">
+        <!-- Cards injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Destination Page -->
+  <div id="destinationPage" class="hidden">
+    <header>
+      <span class="logo">Voyager – The Tourist Guide</span>
+      <nav>
+        <a href="#" onclick="showMainPage()">Home</a>
+        <a href="#" onclick="showProfilePage()">Profile</a>
+        <a href="#" onclick="showContactPage()">Contact Us</a>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+      </nav>
+    </header>
+    <div class="container">
+      <div class="destination-details" id="destinationDetails">
+        <!-- Destination details injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Page -->
+  <div id="profilePage" class="hidden">
+    <header>
+      <span class="logo">Voyager – The Tourist Guide</span>
+      <nav>
+        <a href="#" onclick="showMainPage()">Home</a>
+        <a href="#" onclick="showProfilePage()">Profile</a>
+        <a href="#" onclick="showContactPage()">Contact Us</a>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+      </nav>
+    </header>
+    <div class="profile-box">
+      <h2>Your Profile</h2>
+      <div class="profile-info"><strong>Name:</strong> <span id="profileName"></span></div>
+      <div class="profile-info"><strong>Phone Number:</strong> <span id="profilePhone"></span></div>
+      <div class="profile-info"><strong>Email:</strong> <span id="profileEmail"></span></div>
+      <button class="edit-btn" onclick="editProfile()">Edit Profile</button>
+    </div>
+  </div>
+
+  <!-- Contact Us Page -->
+  <div id="contactPage" class="hidden">
+    <header>
+      <span class="logo">Voyager – The Tourist Guide</span>
+      <nav>
+        <a href="#" onclick="showMainPage()">Home</a>
+        <a href="#" onclick="showProfilePage()">Profile</a>
+        <a href="#" onclick="showContactPage()">Contact Us</a>
+        <button class="nav-btn" onclick="logout()">Logout</button>
+      </nav>
+    </header>
+    <div class="contact-section">
+      <h2>Contact Us</h2>
+      <div class="contact-detail"><strong>Phone Number:</strong> 9160184185</div>
+      <div class="contact-detail"><strong>Email:</strong> mandhakapumukesh@gmail.com</div>
+    </div>
+  </div>
+
+  <!-- JavaScript for Interactivity -->
+  <script>
+    // Dummy data for destinations
+    const destinations = [
+      {
+        name: "Goa",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        desc: "Goa is known for its beautiful beaches, vibrant nightlife, and Portuguese heritage.",
+        hotels: [
+          { name: "Sunset Beach Resort", bed: "Double Bed", rating: 4.5 },
+          { name: "Goa Paradise Inn", bed: "Single Bed", rating: 4.2 },
+          { name: "Sea Breeze Hotel", bed: "Double Bed", rating: 4.7 }
+        ]
+      },
+      {
+        name: "Manali",
+        img: "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80",
+        desc: "Manali, nestled in the Himalayas, is a popular hill station for adventure and nature lovers.",
+        hotels: [
+          { name: "Mountain View Retreat", bed: "Double Bed", rating: 4.6 },
+          { name: "Snow Valley Resort", bed: "Single Bed", rating: 4.3 },
+          { name: "Apple Orchard Hotel", bed: "Double Bed", rating: 4.8 }
+        ]
+      },
+      {
+        name: "Taj Mahal",
+        img: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=400&q=80",
+        desc: "The Taj Mahal is a UNESCO World Heritage Site and one of the Seven Wonders of the World.",
+        hotels: [
+          { name: "Royal Taj Hotel", bed: "Double Bed", rating: 4.9 },
+          { name: "Heritage Stay", bed: "Single Bed", rating: 4.4 },
+          { name: "Agra Palace", bed: "Double Bed", rating: 4.5 }
+        ]
+      },
+      {
+        name: "Rameshwaram",
+        img: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80",
+        desc: "Rameshwaram is a sacred town known for its temples and serene beaches.",
+        hotels: [
+          { name: "Temple View Hotel", bed: "Double Bed", rating: 4.3 },
+          { name: "Seaside Residency", bed: "Single Bed", rating: 4.1 },
+          { name: "Holy Island Resort", bed: "Double Bed", rating: 4.6 }
+        ]
+      },
+      {
+        name: "Charminar",
+        img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=400&q=80",
+        desc: "Charminar is a historic monument and mosque located in Hyderabad.",
+        hotels: [
+          { name: "Charminar Residency", bed: "Double Bed", rating: 4.2 },
+          { name: "Hyderabad Comfort", bed: "Single Bed", rating: 4.0 },
+          { name: "Minar Palace", bed: "Double Bed", rating: 4.4 }
+        ]
+      },
+      {
+        name: "Jaipur",
+        img: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=400&q=80",
+        desc: "Jaipur, the Pink City, is famous for its palaces, forts, and vibrant culture.",
+        hotels: [
+          { name: "Pink Palace Hotel", bed: "Double Bed", rating: 4.7 },
+          { name: "City Royal Inn", bed: "Single Bed", rating: 4.3 },
+          { name: "Amber Fort Resort", bed: "Double Bed", rating: 4.6 }
+        ]
+      },
+      {
+        name: "Kerala",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80",
+        desc: "Kerala is known for its backwaters, beaches, and lush green landscapes.",
+        hotels: [
+          { name: "Backwater Retreat", bed: "Double Bed", rating: 4.8 },
+          { name: "Coconut Grove Hotel", bed: "Single Bed", rating: 4.5 },
+          { name: "Kerala Heritage Inn", bed: "Double Bed", rating: 4.6 }
+        ]
+      },
+      {
+        name: "Ooty",
+        img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80",
+        desc: "Ooty is a picturesque hill station in Tamil Nadu, famous for its tea gardens.",
+        hotels: [
+          { name: "Hilltop Resort", bed: "Double Bed", rating: 4.4 },
+          { name: "Tea Garden Hotel", bed: "Single Bed", rating: 4.2 },
+          { name: "Ooty Lake View", bed: "Double Bed", rating: 4.5 }
+        ]
+      },
+      {
+        name: "Red Fort",
+        img: "https://images.unsplash.com/photo-1509228468518-c5eeecbff44a?auto=format&fit=crop&w=400&q=80",
+        desc: "The Red Fort is a historic fort in Delhi, a symbol of India's rich history.",
+        hotels: [
+          { name: "Fort Residency", bed: "Double Bed", rating: 4.3 },
+          { name: "Delhi Heritage Hotel", bed: "Single Bed", rating: 4.1 },
+          { name: "Royal Stay", bed: "Double Bed", rating: 4.4 }
+        ]
+      },
+      {
+        name: "Golden Temple",
+        img: "https://images.unsplash.com/photo-1505672678657-cc7037095e2c?auto=format&fit=crop&w=400&q=80",
+        desc: "The Golden Temple in Amritsar is a spiritual site for Sikhs and a symbol of peace.",
+        hotels: [
+          { name: "Temple View Hotel", bed: "Double Bed", rating: 4.7 },
+          { name: "Amritsar Residency", bed: "Single Bed", rating: 4.3 },
+          { name: "Golden Stay", bed: "Double Bed", rating: 4.6 }
+        ]
+      },
+      {
+        name: "Qutub Minar",
+        img: "https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80",
+        desc: "Qutub Minar is a UNESCO World Heritage Site located in Delhi.",
+        hotels: [
+          { name: "Minar Residency", bed: "Double Bed", rating: 4.2 },
+          { name: "Delhi Comfort", bed: "Single Bed", rating: 4.0 },
+          { name: "Qutub Palace", bed: "Double Bed", rating: 4.4 }
+        ]
+      },
+      {
+        name: "Hampi",
+        img: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=400&q=80",
+        desc: "Hampi is an ancient village in Karnataka, known for its ruins and temples.",
+        hotels: [
+          { name: "Hampi Heritage Hotel", bed: "Double Bed", rating: 4.5 },
+          { name: "Temple Town Inn", bed: "Single Bed", rating: 4.1 },
+          { name: "Ruins Residency", bed: "Double Bed", rating: 4.3 }
+        ]
+      },
+      {
+        name: "Tirupati",
+        img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80",
+        desc: "Tirupati is a city in Andhra Pradesh, famous for its Venkateswara Temple.",
+        hotels: [
+          { name: "Temple Residency", bed: "Double Bed", rating: 4.6 },
+          { name: "Tirupati Comfort", bed: "Single Bed", rating: 4.2 },
+          { name: "Pilgrim Stay", bed: "Double Bed", rating: 4.4 }
+        ]
+      },
+      {
+        name: "Pondicherry",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        desc: "Pondicherry is a coastal town with French colonial heritage and beautiful beaches.",
+        hotels: [
+          { name: "Beachside Resort", bed: "Double Bed", rating: 4.7 },
+          { name: "French Villa Hotel", bed: "Single Bed", rating: 4.4 },
+          { name: "Pondy Paradise", bed: "Double Bed", rating: 4.5 }
+        ]
+      },
+      {
+        name: "Marina Beach (Chennai)",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80",
+        desc: "Marina Beach in Chennai is the longest urban beach in India.",
+        hotels: [
+          { name: "Beachfront Hotel", bed: "Double Bed", rating: 4.6 },
+          { name: "Chennai Comfort", bed: "Single Bed", rating: 4.2 },
+          { name: "Marina Stay", bed: "Double Bed", rating: 4.3 }
+        ]
+      },
+      {
+        name: "Hyderabad",
+        img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=400&q=80",
+        desc: "Hyderabad is known for its rich history, biryani, and iconic landmarks.",
+        hotels: [
+          { name: "City Palace Hotel", bed: "Double Bed", rating: 4.5 },
+          { name: "Hyderabad Residency", bed: "Single Bed", rating: 4.1 },
+          { name: "Pearl City Inn", bed: "Double Bed", rating: 4.4 }
+        ]
+      },
+      {
+        name: "Munnar",
+        img: "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80",
+        desc: "Munnar is a hill station in Kerala, famous for tea plantations and scenic beauty.",
+        hotels: [
+          { name: "Tea Valley Resort", bed: "Double Bed", rating: 4.7 },
+          { name: "Munnar Comfort", bed: "Single Bed", rating: 4.3 },
+          { name: "Hilltop Stay", bed: "Double Bed", rating: 4.6 }
+        ]
+      },
+      {
+        name: "Darjeeling",
+        img: "https://images.unsplash.com/photo-1502086223501-7ea6ecd79368?auto=format&fit=crop&w=400&q=80",
+        desc: "Darjeeling is known for its tea gardens and panoramic views of the Himalayas.",
+        hotels: [
+          { name: "Tea Estate Hotel", bed: "Double Bed", rating: 4.6 },
+          { name: "Darjeeling Residency", bed: "Single Bed", rating: 4.2 },
+          { name: "Himalaya View Inn", bed: "Double Bed", rating: 4.5 }
+        ]
+      },
+      {
+        name: "Delhi",
+        img: "https://images.unsplash.com/photo-1509228468518-c5eeecbff44a?auto=format&fit=crop&w=400&q=80",
+        desc: "Delhi, the capital of India, is known for its rich history and vibrant culture.",
+        hotels: [
+          { name: "Capital Residency", bed: "Double Bed", rating: 4.4 },
+          { name: "Delhi Comfort", bed: "Single Bed", rating: 4.1 },
+          { name: "Heritage Stay", bed: "Double Bed", rating: 4.3 }
+        ]
+      },
+      {
+        name: "Bengaluru",
+        img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80",
+        desc: "Bengaluru is the IT hub of India, known for its parks and nightlife.",
+        hotels: [
+          { name: "Garden City Hotel", bed: "Double Bed", rating: 4.5 },
+          { name: "Bengaluru Residency", bed: "Single Bed", rating: 4.2 },
+          { name: "Tech Park Inn", bed: "Double Bed", rating: 4.4 }
+        ]
+      },
+      {
+        name: "Mumbai",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        desc: "Mumbai is India's financial capital, famous for its vibrant city life and beaches.",
+        hotels: [
+          { name: "Marine Drive Hotel", bed: "Double Bed", rating: 4.6 },
+          { name: "Mumbai Comfort", bed: "Single Bed", rating: 4.3 },
+          { name: "City Lights Inn", bed: "Double Bed", rating: 4.5 }
+        ]
+      },
+      {
+        name: "Wayanad",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80",
+        desc: "Wayanad is a district in Kerala, known for its wildlife and natural beauty.",
+        hotels: [
+          { name: "Wildlife Resort", bed: "Double Bed", rating: 4.7 },
+          { name: "Wayanad Residency", bed: "Single Bed", rating: 4.4 },
+          { name: "Nature Stay", bed: "Double Bed", rating: 4.5 }
+        ]
+      },
+      {
+        name: "Leh-Ladakh",
+        img: "https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80",
+        desc: "Leh-Ladakh is a high-altitude region famous for its landscapes and monasteries.",
+        hotels: [
+          { name: "Mountain View Hotel", bed: "Double Bed", rating: 4.8 },
+          { name: "Ladakh Comfort", bed: "Single Bed", rating: 4.5 },
+          { name: "Himalayan Retreat", bed: "Double Bed", rating: 4.7 }
+        ]
+      },
+      {
+        name: "Andaman",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        desc: "Andaman Islands are known for their pristine beaches and water sports.",
+        hotels: [
+          { name: "Beachside Resort", bed: "Double Bed", rating: 4.9 },
+          { name: "Island Comfort", bed: "Single Bed", rating: 4.6 },
+          { name: "Coral Stay", bed: "Double Bed", rating: 4.8 }
+        ]
+      },
+      {
+        name: "Mysore Palace",
+        img: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=400&q=80",
+        desc: "Mysore Palace is a historical palace and a royal residence in Mysore.",
+        hotels: [
+          { name: "Palace View Hotel", bed: "Double Bed", rating: 4.7 },
+          { name: "Mysore Residency", bed: "Single Bed", rating: 4.3 },
+          { name: "Royal Stay", bed: "Double Bed", rating: 4.5 }
+        ]
+      },
+      {
+        name: "Kanyakumari",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=400&q=80",
+        desc: "Kanyakumari is the southernmost tip of India, known for its sunrise and sunset views.",
+        hotels: [
+          { name: "Seaview Hotel", bed: "Double Bed", rating: 4.6 },
+          { name: "Kanyakumari Comfort", bed: "Single Bed", rating: 4.2 },
+          { name: "Sunrise Stay", bed: "Double Bed", rating: 4.4 }
+        ]
+      },
+      {
+        name: "Kodaikanal",
+        img: "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=400&q=80",
+        desc: "Kodaikanal is a hill station in Tamil Nadu, known for its lakes and scenic beauty.",
+        hotels: [
+          { name: "Lake View Hotel", bed: "Double Bed", rating: 4.5 },
+          { name: "Kodaikanal Residency", bed: "Single Bed", rating: 4.1 },
+          { name: "Hilltop Stay", bed: "Double Bed", rating: 4.3 }
+        ]
+      }
+    ];
+
+    // State
+    let currentUser = null;
+    let currentDestination = null;
+
+    // Utility functions
+    function showPage(pageId) {
+      document.getElementById('loginPage').classList.add('hidden');
+      document.getElementById('mainPage').classList.add('hidden');
+      document.getElementById('destinationPage').classList.add('hidden');
+      document.getElementById('profilePage').classList.add('hidden');
+      document.getElementById('contactPage').classList.add('hidden');
+      document.getElementById(pageId).classList.remove('hidden');
+    }
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('loginName').value.trim();
+      const phone = document.getElementById('loginPhone').value.trim();
+      const email = document.getElementById('loginEmail').value.trim();
+      if (name.length < 2) {
+        alert('Please enter a valid name.');
+        return;
+      }
+      if (!/^[0-9]{10}$/.test(phone)) {
+        alert('Please enter a valid 10-digit phone number.');
+        return;
+      }
+      if (!validateEmail(email)) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+      currentUser = { name, phone, email };
+      localStorage.setItem('voyagerUser', JSON.stringify(currentUser));
+      showMainPage();
+    });
+
+    function validateEmail(email) {
+      // Simple regex
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // Main Page
+    function showMainPage() {
+      showPage('mainPage');
+      renderDestinations();
+    }
+
+    function renderDestinations() {
+      const grid = document.getElementById('destinationsGrid');
+      grid.innerHTML = '';
+      destinations.forEach((dest, idx) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.onclick = () => showDestinationPage(idx);
+        card.onkeypress = (e) => { if (e.key === 'Enter') showDestinationPage(idx); };
+        card.innerHTML = `
+          <img src="${dest.img}" alt="${dest.name}">
+          <div class="card-content">
+            <div class="card-title">${dest.name}</div>
+            <div style="color:#444;font-size:0.97rem;">${dest.desc.substring(0, 56)}...</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // Destination Page
+    function showDestinationPage(idx) {
+      currentDestination = destinations[idx];
+      showPage('destinationPage');
+      renderDestinationDetails();
+    }
+
+    function renderDestinationDetails() {
+      const dest = currentDestination;
+      const avgRating = (dest.hotels.reduce((sum, h) => sum + h.rating, 0) / dest.hotels.length).toFixed(1);
+      let hotelListHTML = '';
+      dest.hotels.forEach(hotel => {
+        hotelListHTML += `
+          <div class="hotel-card">
+            <div class="hotel-name">${hotel.name}</div>
+            <div class="hotel-bed">Bed: ${hotel.bed}</div>
+            <div class="hotel-rating">${renderStars(hotel.rating)} (${hotel.rating})</div>
+          </div>
+        `;
+      });
+      document.getElementById('destinationDetails').innerHTML = `
+        <img src="${dest.img}" alt="${dest.name}">
+        <h2>${dest.name}</h2>
+        <div style="margin-bottom:1.2rem;color:#444;">${dest.desc}</div>
+        <div class="avg-rating">Average Hotel Rating: ${avgRating} ${renderStars(avgRating)}</div>
+        <div class="hotel-list">${hotelListHTML}</div>
+        <form class="booking-form" id="bookingForm">
+          <div style="font-weight:600;color:var(--primary);margin-bottom:0.8rem;">Book Hotel Room</div>
+          <div class="form-group">
+            <label for="bookingName">Name</label>
+            <input type="text" id="bookingName" value="${currentUser.name}" required>
+          </div>
+          <div class="form-group">
+            <label for="checkin">Check-in Date</label>
+            <input type="date" id="checkin" required>
+          </div>
+          <div class="form-group">
+            <label for="checkout">Check-out Date</label>
+            <input type="date" id="checkout" required>
+          </div>
+          <div class="form-group">
+            <label for="guests">Number of Guests</label>
+            <input type="number" id="guests" min="1" max="8" value="2" required>
+          </div>
+          <button type="submit" class="btn">Confirm Booking</button>
+          <div id="bookingMsg" class="success-message"></div>
+        </form>
+      `;
+      document.getElementById('bookingForm').onsubmit = handleBooking;
+    }
+
+    function renderStars(rating) {
+      let stars = '';
+      for (let i = 1; i <= 5; i++) {
+        stars += `<span class="star">${i <= Math.round(rating) ? '★' : '☆'}</span>`;
+      }
+      return stars;
+    }
+
+    // Booking form handler (simulate PHP + mail)
+    function handleBooking(e) {
+      e.preventDefault();
+      // Simulate sending email via PHP backend
+      document.getElementById('bookingMsg').textContent = "Booking confirmed! A confirmation email will be sent to you shortly.";
+      setTimeout(() => {
+        document.getElementById('bookingMsg').textContent = "";
+        showMainPage();
+      }, 2000);
+      // In real PHP, you'd POST data to a PHP script that uses mail()
+    }
+
+    // Profile Page
+    function showProfilePage() {
+      showPage('profilePage');
+      document.getElementById('profileName').textContent = currentUser.name;
+      document.getElementById('profilePhone').textContent = currentUser.phone;
+      document.getElementById('profileEmail').textContent = currentUser.email;
+    }
+
+    function editProfile() {
+      const name = prompt("Edit Name:", currentUser.name);
+      if (name && name.trim().length > 1) currentUser.name = name.trim();
+      const phone = prompt("Edit Phone Number:", currentUser.phone);
+      if (phone && /^[0-9]{10}$/.test(phone)) currentUser.phone = phone.trim();
+      const email = prompt("Edit Email:", currentUser.email);
+      if (email && validateEmail(email)) currentUser.email = email.trim();
+      localStorage.setItem('voyagerUser', JSON.stringify(currentUser));
+      showProfilePage();
+    }
+
+    // Contact Us
+    function showContactPage() {
+      showPage('contactPage');
+    }
+
+    // Logout
+    function logout() {
+      localStorage.removeItem('voyagerUser');
+      currentUser = null;
+      showPage('loginPage');
+    }
+
+    // On load: check if user is logged in
+    window.onload = function() {
+      const user = localStorage.getItem('voyagerUser');
+      if (user) {
+        currentUser = JSON.parse(user);
+        showMainPage();
+      } else {
+        showPage('loginPage');
+      }
+    };
+  </script>
+</body>
+</html>
